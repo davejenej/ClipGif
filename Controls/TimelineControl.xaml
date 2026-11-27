@@ -1,0 +1,111 @@
+<UserControl x:Class="ClipGif.Controls.TimelineControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Height="96"
+             UseLayoutRounding="True"
+             SnapsToDevicePixels="True">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="24" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Time Ruler + Playhead Scrub Knob -->
+        <Canvas x:Name="RulerCanvas"
+                Grid.Row="0"
+                Margin="14,0,14,0"
+                Background="#01000000"
+                Cursor="Hand"
+                SizeChanged="Track_SizeChanged"
+                MouseLeftButtonDown="RulerOrTrack_MouseLeftButtonDown"
+                MouseMove="Timeline_MouseMove"
+                MouseLeftButtonUp="Timeline_MouseLeftButtonUp">
+            <Canvas x:Name="TicksLayer" IsHitTestVisible="False" />
+            <Polygon x:Name="PlayheadKnob"
+                     Points="0,0 12,0 12,8 6,14 0,8"
+                     Fill="#FFFFFF"
+                     Stroke="#111318"
+                     StrokeThickness="1"
+                     IsHitTestVisible="False" />
+        </Canvas>
+
+        <!-- Main Timeline Track -->
+        <Grid x:Name="TrackContainer"
+              Grid.Row="1"
+              Margin="14,2,14,4">
+            <!-- Filmstrip Background -->
+            <Border Background="#13161E"
+                    BorderBrush="#2A2F3D"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    ClipToBounds="True">
+                <ItemsControl x:Name="ThumbnailsList" IsHitTestVisible="False">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Rows="1" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Image Source="{Binding}" Stretch="UniformToFill" Opacity="0.88" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+
+            <!-- Interactive Overlay Canvas -->
+            <Canvas x:Name="TrackCanvas"
+                    Background="#01000000"
+                    Cursor="Hand"
+                    ClipToBounds="False"
+                    SizeChanged="Track_SizeChanged"
+                    MouseLeftButtonDown="RulerOrTrack_MouseLeftButtonDown"
+                    MouseMove="Timeline_MouseMove"
+                    MouseLeftButtonUp="Timeline_MouseLeftButtonUp">
+
+                <!-- Excluded trim masks -->
+                <Rectangle x:Name="LeftMask" Fill="#BB0B0D12" IsHitTestVisible="False" />
+                <Rectangle x:Name="RightMask" Fill="#BB0B0D12" IsHitTestVisible="False" />
+
+                <!-- Selected range top/bottom highlight frame -->
+                <Border x:Name="SelectionHighlight"
+                        BorderBrush="#4F8CFF"
+                        BorderThickness="0,3,0,3"
+                        Background="#124F8CFF"
+                        IsHitTestVisible="False" />
+
+                <!-- Playhead vertical bar -->
+                <Rectangle x:Name="PlayheadShadow" Width="4" Fill="#88000000" IsHitTestVisible="False" />
+                <Rectangle x:Name="PlayheadLine" Width="2" Fill="#FFFFFF" IsHitTestVisible="False" />
+
+                <!-- Left Trim Handle -->
+                <Border x:Name="LeftTrimHandle"
+                        Width="14"
+                        Background="#4F8CFF"
+                        CornerRadius="5,0,0,5"
+                        Cursor="SizeWE"
+                        Panel.ZIndex="10"
+                        ToolTip="Začátek videa (táhněte pro zkrácení)"
+                        MouseLeftButtonDown="TrimHandle_MouseLeftButtonDown"
+                        MouseMove="Timeline_MouseMove"
+                        MouseLeftButtonUp="Timeline_MouseLeftButtonUp">
+                    <Border Width="2" Height="22" CornerRadius="1" Background="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+
+                <!-- Right Trim Handle -->
+                <Border x:Name="RightTrimHandle"
+                        Width="14"
+                        Background="#4F8CFF"
+                        CornerRadius="0,5,5,0"
+                        Cursor="SizeWE"
+                        Panel.ZIndex="10"
+                        ToolTip="Konec videa (táhněte pro zkrácení)"
+                        MouseLeftButtonDown="TrimHandle_MouseLeftButtonDown"
+                        MouseMove="Timeline_MouseMove"
+                        MouseLeftButtonUp="Timeline_MouseLeftButtonUp">
+                    <Border Width="2" Height="22" CornerRadius="1" Background="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+            </Canvas>
+        </Grid>
+    </Grid>
+</UserControl>
