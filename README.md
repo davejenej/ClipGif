@@ -30,3 +30,5 @@ Vyžaduje **.NET 10 SDK**:
 dotnet build -c Release
 dotnet publish -c Release -o publish
 ```
+
+## buymeacoffee.com/blog.davejenej
