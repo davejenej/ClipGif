@@ -31,4 +31,5 @@ dotnet build -c Release
 dotnet publish -c Release -o publish
 ```
 
-## buymeacoffee.com/blog.davejenej
+## Donate
+[Kup mi cookie](https://buymeacoffee.com/blog.davejenej)
